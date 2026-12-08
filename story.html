@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hadithi za Wavi</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Literata:opsz,wght@7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--night:#17183b;--dusk:#24265a;--lamp:#ffb545;--moon:#eef0ff;--mist:#a9acd6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--moon);font:18px/1.75 Literata,Georgia,serif}
+main{max-width:680px;margin:auto;padding:24px 20px 64px}
+h1,h2,button,nav{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15}
+h1{font-size:clamp(2.6rem,12vw,5rem);margin:40px 0 8px;color:var(--lamp)}
+h2{margin:0 0 6px;font-size:1.6rem}
+a{color:var(--lamp)}
+small{color:var(--mist)}
+nav{display:flex;justify-content:space-between}
+article{padding:24px 0;border-bottom:1px solid var(--dusk)}
+article h2 a{color:var(--moon);text-decoration:none}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+input,textarea,select{width:100%;margin:6px 0;padding:12px;border:1px solid var(--mist);border-radius:6px;background:var(--dusk);color:var(--moon);font:inherit}
+button{background:var(--lamp);color:var(--night);border:0;border-radius:24px;padding:10px 20px;margin:6px 6px 6px 0;font-weight:800;cursor:pointer}
+:focus-visible{outline:3px solid var(--moon)}
+img{display:block;width:100%;border-radius:8px;margin:18px 0}
+body.kitabu{--night:#fbfaf6;--dusk:#e4e0d4;--lamp:#7a2e3a;--moon:#1f1d1a;--mist:#625e55}
+body.kitabu .text{text-align:justify;font-size:19px}
+body.picha{--night:#000;--lamp:#ffd84d}
+body.picha img{border-radius:0;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.grid a{text-decoration:none;color:var(--moon)}
+.grid h2{font-size:1.1rem}
+.grid img{aspect-ratio:2/3;object-fit:cover;margin:0 0 8px}
+button.off{background:var(--dusk);color:var(--moon)}
+audio{width:100%;margin:16px 0}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#">Mwanzo</a><a href="/admin">Admin</a></nav>
+<div id="view"></div>
+</main>
+<script>
+const view = document.getElementById('view');
+let stories = [];
+const el = (tag, text, parent = view) => {
+  const e = parent.appendChild(document.createElement(tag));
+  e.textContent = text || '';
+  return e;
+};
+async function api(path, method = 'GET', body) {
+  const r = await fetch('/api/' + path, {method, body: body && JSON.stringify(body),
+    headers: {}});
+  const d = await r.json();
+  if (!r.ok) throw Error(d.error);
+  return d;
+}
+const info = s => [s.category, new Date(s.created * 1000).toLocaleDateString('sw')].filter(Boolean).join(', ');
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let filter = 'Zote', sort = 'Mpya';
+const btn = (text, fn, parent = view) => { const b = el('button', text, parent); b.onclick = fn; return b; };
+const cover = (s, parent) => { if (s.has_cover || s.cover) el('img', '', parent).src = '/api/cover/' + s.id; };
+function home() {
+  el('h1', 'Hadithi za Wavi');
+  const last = load('last'), prev = last && stories.find(s => s.id === last.id);
+  if (prev) btn('Endelea: ' + prev.title, () => { location.hash = 's' + last.id + '-' + last.n; });
+  const search = el('input'); search.placeholder = 'Tafuta hadithi';
+  const chips = el('div'), list = el('div'); list.className = 'grid';
+  const names = ['Zote', 'Maandishi', 'Sauti', 'Nilizohifadhi', ...new Set(stories.map(s => s.category).filter(Boolean))];
+  const draw = () => {
+    chips.textContent = list.textContent = '';
+    for (const n of names) btn(n, () => { filter = n; draw(); }, chips).className = n === filter ? '' : 'off';
+    btn('Panga: ' + sort, () => { sort = sort === 'Mpya' ? 'Maarufu' : 'Mpya'; draw(); }, chips).className = 'off';
+    const q = search.value.toLowerCase(), saved = load('saved', []);
+    const found = stories.filter(s => (s.title + s.category).toLowerCase().includes(q) && (
+      filter === 'Zote' || (filter === 'Sauti' && s.kind === 'sauti') || (filter === 'Maandishi' && s.kind !== 'sauti') ||
+      (filter === 'Nilizohifadhi' && saved.includes(s.id)) || s.category === filter));
+    if (sort === 'Maarufu') found.sort((a, b) => b.views - a.views);
+    for (const s of found) {
+      const a = el('a', '', list); a.href = '#s' + s.id;
+      cover(s, a);
+      el('h2', (s.kind === 'sauti' ? '🎧 ' : '') + s.title, a);
+      el('small', [s.category, s.status, (s.views || 0) + ' wasomaji', '♥ ' + (s.likes || 0)].filter(Boolean).join(', '), a);
+    }
+    if (!found.length) el('p', 'Hakuna hadithi hapa bado.', list);
+  };
+  search.oninput = draw;
+  draw();
+}
+function read(s, n) {
+  document.body.className = s.layout || '';
+  const total = s.chapters.length, c = s.chapters[n];
+  keep('last', {id: s.id, n});
+  if (n === 0) { cover(s, view); api('stories/' + s.id + '/view', 'POST').catch(() => {}); }
+  el('h1', s.title);
+  if (n === 0 && s.summary) el('p', s.summary);
+  const part = s.kind === 'sauti' ? 'Sehemu' : 'Sura';
+  el('small', part + ' ya ' + (n + 1) + ' kati ya ' + total);
+  if (total > 1) {
+    const pick = el('select');
+    s.chapters.forEach((x, i) => { el('option', part + ' ya ' + (i + 1) + (x.title ? ': ' + x.title : ''), pick).value = i; });
+    pick.value = n;
+    pick.onchange = () => { location.hash = 's' + s.id + '-' + pick.value; };
+  }
+  if (c.title) el('h2', c.title);
+  const pics = () => c.images.forEach(src => { el('img').src = src; });
+  if (s.layout === 'picha') pics();
+  if (c.audio) {
+    const player = el('audio'); player.controls = true; player.src = '/audio/' + c.audio;
+    player.onended = () => { if (n < total - 1) location.hash = 's' + s.id + '-' + (n + 1); };
+  }
+  const text = el('div', c.text); text.className = 'text';
+  if (s.layout !== 'picha') pics();
+  const go = (label, i) => btn(label, () => { location.hash = 's' + s.id + '-' + i; });
+  if (n > 0) go(part + ' iliyopita', n - 1);
+  if (n < total - 1) go(part + ' inayofuata', n + 1); else el('p', 'Mwisho.');
+  el('br');
+  let size = load('size', 18);
+  const resize = d => { size = Math.max(14, Math.min(28, size + d)); text.style.fontSize = size + 'px'; keep('size', size); };
+  resize(0);
+  btn('A−', () => resize(-2)); btn('A+', () => resize(2));
+  const like = btn('♥ Penda', async () => {
+    await api('stories/' + s.id + '/like', 'POST');
+    keep('liked', [...load('liked', []), s.id]); like.disabled = true;
+  });
+  like.disabled = load('liked', []).includes(s.id);
+  const mark = btn('', () => {
+    const v = load('saved', []);
+    keep('saved', v.includes(s.id) ? v.filter(x => x !== s.id) : [...v, s.id]); label();
+  });
+  const label = () => { mark.textContent = load('saved', []).includes(s.id) ? 'Imehifadhiwa ✓' : 'Hifadhi'; };
+  label();
+  btn('Shiriki', () => navigator.share ? navigator.share({title: s.title, url: location.href}).catch(() => {}) : prompt('Nakili link', location.href));
+}
+async function render() {
+  try {
+    stories = await api('stories');
+    const m = location.hash.match(/^#s(\d+)(?:-(\d+))?$/);
+    const s = m && await api('stories/' + m[1]);
+    view.textContent = '';
+    document.body.className = '';
+    s ? read(s, Math.min(+(m[2] || 0), s.chapters.length - 1)) : home();
+    scrollTo(0, 0);
+  } catch (e) { view.textContent = 'Imeshindikana kupakia. Jaribu tena.'; }
+}
+onhashchange = render;
+render();
+</script>
+</body>
+</html>
