@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Hadithi za Kusisimua - Admin</title>
+<style>
+:root{color-scheme:dark;--bg:#0A0F1C;--card:#111A2E;--line:#22304A;--ink:#E8EEF8;--mute:#93A4BE;--blue:#1A4BFF;--amber:#FFB21E;--bad:#D93A3A}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0}body{font:15px system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+nav{background:#060A14;border-bottom:1px solid var(--line);padding:12px;display:flex;flex-wrap:wrap;gap:6px;overflow-y:auto}
+nav b{width:100%;padding:4px}
+main{padding:14px;max-width:900px}h2{font-size:18px;margin:6px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;overflow-wrap:anywhere}
+input,textarea,select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;margin-bottom:10px}
+button{font:700 14px system-ui;border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:#fff;cursor:pointer;margin:4px 4px 0 0}
+nav button{background:#111A2E}nav button.on{color:var(--amber);background:#1D3350}button.r{background:var(--bad)}
+small{color:var(--mute);display:block}
+@media(min-width:900px){nav{position:fixed;inset:0 auto 0 0;width:230px;flex-direction:column;flex-wrap:nowrap;overflow-y:auto;align-content:flex-start}nav button{flex:none}main{margin-left:230px;padding:24px 30px}nav[hidden]+main{margin:0 auto}}
+</style></head><body>
+<nav id="nav" hidden><b>📖 Story Admin</b></nav>
+<main id="view"></main>
+<script>
+const $ = id => document.getElementById(id), view = $('view'), nav = $('nav');
+let token = sessionStorage.getItem('t') || '', stories = [], editing = null, banner = null, page = 'dash';
+const el = (tag, text = '', parent = view, cls = '') => {
+  const e = parent.appendChild(document.createElement(tag));
+  e.textContent = text; e.className = cls; return e;
+};
+async function request(url, opts, isLogin) {
+  let r;
+  try { r = await fetch(url, opts); } catch (e) { throw Error('Hakuna mtandao au server imezimwa'); }
+  let d;
+  try { d = await r.json(); } catch (e) {
+    d = {error: r.status === 413 ? 'Faili ni kubwa kuliko inavyoruhusiwa na server (nginx client_max_body_size)' : 'Server imejibu vibaya (kosa ' + r.status + ')'};
+  }
+  if ((r.status === 401 || r.status === 403) && !isLogin) { logout(); throw Error('Session imeisha. Ingia tena.'); }
+  if (!r.ok) throw Error(d.error || 'Kosa ' + r.status);
+  return d;
+}
+const api = (path, method = 'GET', body) =>
+  request('/api/' + path, {method, body: body && JSON.stringify(body), headers: {Authorization: 'Bearer ' + token}}, path === 'login');
+const button = (text, fn, parent = view, cls = '') => {
+  const b = el('button', text, parent, cls);
+  b.onclick = async () => { b.disabled = true; try { await fn(); } catch (e) { alert(e.message); } b.disabled = false; };
+  return b;
+};
+const tabs = {dash: '📊 Dashboard', write: '✍️ Andika', list: '📚 Hadithi', banners: '🖼 Mabango', users: '👥 Wateja', pay: '💳 Malipo', orders: '🧾 Oda', backup: '💾 Backup', tools: '⚙️ Mipangilio'};
+for (const [k, name] of Object.entries(tabs)) button(name, () => { editing = null; banner = null; return show(k); }, nav).id = 'n-' + k;
+button('🚪 Toka', () => logout(), nav);
+function logout() { token = ''; sessionStorage.removeItem('t'); login(); }
+function login() {
+  nav.hidden = true; view.textContent = '';
+  el('h2', '📖 Story Admin');
+  const u = el('input'); u.placeholder = 'Username'; u.autocomplete = 'username'; u.autocapitalize = 'none'; u.spellcheck = false;
+  const p = el('input'); p.type = 'password'; p.placeholder = 'Password'; p.autocomplete = 'current-password';
+  const go = button('Ingia', async () => {
+    token = (await api('login', 'POST', {username: u.value, password: p.value})).token;
+    sessionStorage.setItem('t', token);
+    await show('dash');
+  });
+  u.onkeydown = p.onkeydown = e => { if (e.key === 'Enter') go.click(); };
+  el('small', 'Eneo la msimamizi pekee.');
+}
+async function shrink(file, maxW = 1200, q = 0.75) {
+  const bmp = await createImageBitmap(file), scale = Math.min(1, maxW / bmp.width);
+  const cv = document.createElement('canvas');
+  cv.width = bmp.width * scale; cv.height = bmp.height * scale;
+  const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+  g.drawImage(bmp, 0, 0, cv.width, cv.height);
+  return cv.toDataURL('image/jpeg', q);
+}
+async function thumb(img, id, v) {  // picha ya bango inahitaji token ya admin, kwa hiyo tunaipakua kwa fetch
+  try { const r = await fetch('/api/bannerimg/' + id + '?v=' + v, {headers: {Authorization: 'Bearer ' + token}}); if (r.ok) img.src = URL.createObjectURL(await r.blob()); } catch (e) {}
+}
+async function sendAudio(file) {
+  if (!file) throw Error('Hujachagua faili');
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (!['mp3', 'm4a', 'ogg'].includes(ext)) throw Error('Tumia mp3, m4a au ogg');
+  const d = await request('/api/upload/' + ext, {method: 'POST', body: file, headers: {Authorization: 'Bearer ' + token}});
+  return d.name;
+}
+function writer() {
+  const d = editing || (editing = {title: '', category: '', layout: 'usiku', chapters: [{title: '', text: '', images: []}]});
+  const bind = (tag, hint, obj, key, parent = view) => {
+    const f = el(tag, '', parent); f.placeholder = hint; f.value = obj[key] || '';
+    f.oninput = () => { obj[key] = f.value; }; return f;
+  };
+  bind('input', 'Kichwa cha hadithi', d, 'title');
+  bind('input', 'Aina (Mapenzi, Drama, Uhalifu / Msisimko...)', d, 'category');
+  bind('input', 'Mwandishi', d, 'author');
+  d.tags = Array.isArray(d.tags) ? d.tags.join(', ') : (d.tags || '').split(',').join(', ');
+  bind('input', 'Lebo (tenganisha kwa koma): Kutekwa, Imani, Usaliti', d, 'tags');
+  const sel = el('select');
+  for (const [v, t] of [['usiku', 'Muonekano: Usiku'], ['kitabu', 'Muonekano: Kitabu'], ['picha', 'Muonekano: Picha kwanza']]) el('option', t, sel).value = v;
+  sel.value = d.layout || 'usiku'; sel.onchange = () => { d.layout = sel.value; };
+  const choose = (key, options) => {
+    const x = el('select');
+    for (const v of options) el('option', v, x).value = v;
+    x.value = d[key] || options[0]; x.onchange = () => { d[key] = x.value; if (key === 'kind') draw(); };
+  };
+  choose('kind', ['maandishi', 'sauti']);
+  choose('status', ['inaendelea', 'imekamilika']);
+  el('small', 'Upatikanaji (bure = kila aliyejisajili; vip = wanaolipia tu):');
+  choose('access', ['bure', 'vip']);
+  const pv = bind('input', 'Sura za bure kwa hadithi ya VIP (mfano 2)', d, 'preview'); pv.type = 'number'; pv.min = 0; pv.max = 100;
+  for (const [key, text] of [['pinned', 'Iwe hadithi kuu ya ukurasa wa mwanzo']]) {
+    const lb = el('label', '', view, 'card'); lb.style.cssText = 'display:flex;align-items:center;gap:12px;cursor:pointer'; const cb = el('input', '', lb); cb.type = 'checkbox'; cb.checked = !!d[key]; cb.style.cssText = 'width:22px;height:22px;flex:none;margin:0;padding:0';
+    cb.onchange = () => { d[key] = cb.checked; }; el('span', text, lb);
+  }
+  bind('textarea', 'Maelezo mafupi', d, 'summary').rows = 3;
+  el('small', d.cover ? 'Cover ipo. Chagua nyingine kubadilisha:' : 'Picha ya cover:');
+  const cov = el('input'); cov.type = 'file'; cov.accept = 'image/*';
+  cov.onchange = async () => {
+    try { if (!cov.files[0]) return; d.cover = await shrink(cov.files[0]); alert('Cover imewekwa'); } catch (e) { alert('Picha imeshindikana'); }
+  };
+  const box = el('div');
+  const draw = () => {
+    box.textContent = '';
+    d.chapters.forEach((c, i) => {
+      c.images = c.images || [];
+      const card = el('div', '', box, 'card');
+      const part = d.kind === 'sauti' ? 'Sehemu' : 'Sura';
+      el('b', part + ' ya ' + (i + 1), card);
+      bind('input', 'Jina la ' + part.toLowerCase() + ' (si lazima)', c, 'title', card);
+      bind('textarea', d.kind === 'sauti' ? 'Maandishi (si lazima)' : 'Andika sura hapa', c, 'text', card).rows = 10;
+      const file = el('input', '', card); file.type = 'file'; file.accept = 'image/*'; file.multiple = true;
+      file.onchange = async () => {
+        try {
+          for (const f of file.files) if (c.images.length < 10) c.images.push(await shrink(f));
+        } catch (e) { alert('Picha imeshindikana'); }
+        draw();
+      };
+      el('small', c.audio ? '🎧 Audio ipo. Chagua nyingine kubadilisha:' : 'Audio (mp3, m4a, ogg):', card);
+      const au = el('input', '', card); au.type = 'file'; au.accept = 'audio/*';
+      au.onchange = async () => {
+        au.disabled = true;
+        try { if (!au.files[0]) { au.disabled = false; return; } c.audio = await sendAudio(au.files[0]); draw(); } catch (e) { alert(e.message); au.disabled = false; }
+      };
+      c.images.forEach((src, j) => {
+        const im = el('img', '', card); im.src = src; im.width = 90;
+        button('Toa picha', () => { c.images.splice(j, 1); draw(); }, card, 'r');
+      });
+      if (d.chapters.length > 1) button('Futa sura', () => { if (confirm('Futa sura hii?')) { d.chapters.splice(i, 1); draw(); } }, card, 'r');
+    });
+  };
+  draw();
+  button('➕ Ongeza sura / sehemu', () => { d.chapters.push({title: '', text: '', images: []}); draw(); });
+  button(d.id ? 'Hifadhi' : 'Chapisha', async () => {
+    await api('stories' + (d.id ? '/' + d.id : ''), d.id ? 'PUT' : 'POST', d);
+    editing = null; await show('list');
+  });
+}
+async function show(k) {
+  await api('session'); stories = await api('stories'); page = k;
+  nav.hidden = false; view.textContent = '';
+  for (const t in tabs) $('n-' + t).className = t === k ? 'on' : '';
+  el('h2', tabs[k]);
+  if (k === 'dash') {
+    el('div', 'Jumla ya hadithi: ' + stories.length, view, 'card');
+    el('div', 'Aina: ' + new Set(stories.map(s => s.category).filter(Boolean)).size, view, 'card');
+    el('div', 'Mpya zaidi: ' + (stories[0]?.title || 'hakuna bado'), view, 'card');
+  } else if (k === 'write') {
+    await writer();
+  } else if (k === 'tools') {
+    const st = await api('settings');
+    const card = el('div', '', view, 'card'); el('b', 'Mipangilio ya website', card);
+    const field = (key, hint, tag = 'input') => { el('small', hint, card); const f = el(tag, '', card); f.value = st[key] || ''; if (tag === 'textarea') f.rows = 5; f.oninput = () => { st[key] = f.value; }; return f; };
+    const yn = (key, hint) => { el('small', hint, card); const x = el('select', '', card); for (const [v, t] of [['1', 'Ndio'], ['0', 'Hapana']]) el('option', t, x).value = v; x.value = st[key] === '0' ? '0' : '1'; x.onchange = () => { st[key] = x.value; }; };
+    field('site_name', 'Jina la website');
+    field('whatsapp', 'Namba ya WhatsApp (mfano 255712345678)');
+    yn('guest_browse', 'Wageni wasioingia waone orodha ya hadithi? (Hapana = kila kitu kimefichwa mpaka waingie)');
+    yn('free_credit', 'Mtumiaji mpya apate hadithi 1 nzima ya VIP bure?');
+    field('default_preview', 'Sura za bure kwa hadithi ya VIP (chaguo-msingi)');
+    field('vip_text', 'Maelezo ya VIP (yanaonekana kwa wasio VIP)', 'textarea');
+    field('about', 'Ukurasa wa "Kuhusu"', 'textarea');
+    field('terms', 'Ukurasa wa "Masharti"', 'textarea');
+    field('privacy', 'Ukurasa wa "Faragha"', 'textarea');
+    button('💾 Hifadhi mipangilio', async () => { await api('settings', 'POST', st); alert('Imehifadhiwa'); }, card);
+    button('⬇️ Update kutoka GitHub', async () => {
+      await api('update', 'POST');
+      alert('Update imeanza. Subiri kidogo, kisha fungua ukurasa upya.');
+    });
+    button('🗑 Futa hadithi zote', async () => {
+      if (prompt('Hadithi zote zitapotea. Andika FUTA kuthibitisha') !== 'FUTA') return;
+      await api('stories', 'DELETE'); await show('dash');
+    }, view, 'r');
+  } else if (k === 'pay') {
+    const st = await api('settings');
+    const card = el('div', '', view, 'card'); el('b', '💳 Payment API (SonicPesa / EasyPay / PeterPay)', card);
+    const field = (key, hint, secret) => {
+      el('small', hint, card); const f = el('input', '', card);
+      if (secret) { f.type = 'password'; f.autocomplete = 'new-password'; f.placeholder = st[key + '_set'] === '1' ? '•••••• (imehifadhiwa — acha tupu kuendelea nayo)' : ''; }
+      else f.value = st[key] || '';
+      f.oninput = () => { st[key] = f.value; }; return f;
+    };
+    field('pay_api_url', 'Payment API URL (SonicPesa: https://api.sonicpesa.com · EasyPay: https://api.easypay.co.tz · PeterPay: https://api.peterpay.link/api/v1)');
+    field('pay_api_key', 'Public key — API key (SonicPesa: X-API-KEY · EasyPay: epk_... · PeterPay: pk_...)');
+    field('pay_api_secret', 'Secret key (SonicPesa: X-API-SECRET, pia inathibitisha webhook · EasyPay: X-Secret-Key ep_sk_...)', true);
+    field('pay_secret', 'Webhook signing secret (EasyPay: webhook secret · PeterPay: sk_... · SonicPesa: haihitajiki)', true);
+    el('small', 'EasyPay iko LIVE? (iache OFF hadi EasyPay ipandishe application kuwa live — la sivyo malipo ya majaribio yatawasha VIP bure)', card);
+    const lv = el('select', '', card); for (const [v, t] of [['0', 'OFF — usiwashe VIP kwa malipo ya EasyPay (majaribio)'], ['1', 'ON — washa VIP baada ya malipo kuthibitishwa']]) el('option', t, lv).value = v;
+    lv.value = st.pay_live === '1' ? '1' : '0'; lv.onchange = () => { st.pay_live = lv.value; };
+    field('pay_site', 'Website iliyosajiliwa PeterPay (PeterPay pekee, mfano hadithi.example.com)');
+    el('small', 'Webhook URL — iweke kwenye dashboard ya provider wako:', card);
+    const wh = el('input', '', card); wh.readOnly = true; wh.value = location.origin + '/api/webhook/' + st.webhook_secret;
+    button('📋 Nakili webhook URL', async () => { await navigator.clipboard.writeText(wh.value); alert('Imenakiliwa'); }, card);
+    el('b', '⭐ Vifurushi vya VIP (mteja anachagua na kulipia)', card);
+    el('small', 'Bei kwa TZS (kiwango cha chini 500). Mteja akilipa, VIP inawaka yenyewe.', card);
+    const plans = Array.isArray(st.vip_plans) ? st.vip_plans : (st.vip_plans = []);
+    const box = el('div', '', card);
+    const draw = () => {
+      box.textContent = '';
+      plans.forEach((p, i) => {
+        const r = el('div', '', box); r.style.cssText = 'display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:6px;align-items:start';
+        for (const [key, hint, type] of [['name', 'Jina (mfano Mwezi 1)', 'text'], ['days', 'Siku', 'number'], ['price', 'Bei TZS', 'number']]) {
+          const f = el('input', '', r); f.type = type; f.placeholder = hint; f.value = p[key] ?? ''; f.oninput = () => { p[key] = f.value; };
+        }
+        button('✕', () => { plans.splice(i, 1); draw(); }, r, 'r');
+      });
+    };
+    draw();
+    button('➕ Ongeza kifurushi', () => { if (plans.length < 12) plans.push({name: '', days: 30, price: 5000}); draw(); }, card);
+    button('💾 Hifadhi malipo', async () => { await api('settings', 'POST', st); alert('Imehifadhiwa'); await show('pay'); }, card);
+  } else if (k === 'orders') {
+    const items = (await api('orders')).items, sel = new Set();
+    const fmt = n => Math.round(n).toLocaleString() + ' TZS', sum = a => a.reduce((t, x) => t + x.price, 0);
+    const isPaid = x => x.status === 'paid', cnt = s => items.filter(x => x.status === s).length;
+    const d = new Date(), day0 = new Date(d.getFullYear(), d.getMonth(), d.getDate()) / 1000, mon0 = new Date(d.getFullYear(), d.getMonth(), 1) / 1000;
+    const paid = items.filter(isPaid), top = el('div', '', view, 'card');
+    el('b', '💰 Jumla iliyopatikana: ' + fmt(sum(paid)), top);
+    el('small', 'Leo: ' + fmt(sum(paid.filter(x => x.updated >= day0))) + ' · Mwezi huu: ' + fmt(sum(paid.filter(x => x.updated >= mon0))), top);
+    el('small', '✅ ' + cnt('paid') + ' zimelipwa · ⏳ ' + cnt('pending') + ' zinasubiri (' + fmt(sum(items.filter(x => x.status === 'pending'))) + ') · ❌ ' + cnt('failed') + ' zimeshindwa · jumla ya oda ' + items.length, top);
+    el('small', '"Thibitisha" tumia TU baada ya kuona pesa kwenye dashboard ya provider.', top);
+    const ctl = el('div', '', view, 'card');
+    const search = el('input', '', ctl); search.placeholder = '🔎 Tafuta jina la mteja au namba ya simu';
+    const mk = (opts) => { const s = el('select', '', ctl); for (const [v, t] of opts) el('option', t, s).value = v; return s; };
+    const stf = mk([['all', 'Hali: zote'], ['paid', 'Hali: zimelipwa'], ['pending', 'Hali: zinasubiri'], ['failed', 'Hali: zimeshindwa']]);
+    const srt = mk([['new', 'Panga: mpya kwanza'], ['old', 'Panga: za zamani kwanza'], ['high', 'Panga: bei kubwa kwanza'], ['low', 'Panga: bei ndogo kwanza'], ['user', 'Panga: jina la mteja (A-Z)'], ['status', 'Panga: hali']]);
+    const info = el('div', '', ctl), box = el('div');
+    const order = {pending: 0, paid: 1, failed: 2};
+    const sorters = {new: (a, b) => b.created - a.created, old: (a, b) => a.created - b.created, high: (a, b) => b.price - a.price, low: (a, b) => a.price - b.price,
+      user: (a, b) => (a.username || '~').localeCompare(b.username || '~'), status: (a, b) => order[a.status] - order[b.status] || b.created - a.created};
+    const del = async tokens => {
+      const hasPaid = tokens.some(t => isPaid(items.find(x => x.token === t)));
+      if (!tokens.length || !confirm('Futa oda ' + tokens.length + '?' + (hasPaid ? '\nZinajumuisha oda zilizolipwa: jumla ya mapato itapungua, na VIP ya wateja haiondolewi.' : ''))) return;
+      await api('orders/delete', 'POST', {tokens}); await show('orders');
+    };
+    const draw = () => {
+      const q = search.value.trim().toLowerCase();
+      const rows = items.filter(x => (stf.value === 'all' || x.status === stf.value) && (!q || (x.username || '').toLowerCase().includes(q) || (x.phone || '').includes(q))).sort(sorters[srt.value]);
+      for (const t of [...sel]) if (!rows.some(x => x.token === t)) sel.delete(t);
+      info.textContent = '';
+      el('b', rows.length + ' oda · zilizolipwa: ' + fmt(sum(rows.filter(isPaid))), info);
+      button(sel.size === rows.length && rows.length ? 'Ondoa chaguo zote' : 'Chagua zote zinazoonekana', () => { if (sel.size === rows.length) sel.clear(); else rows.forEach(x => sel.add(x.token)); draw(); }, info);
+      button('🗑 Futa zilizochaguliwa (' + sel.size + ')', () => del([...sel]), info, 'r');
+      box.textContent = '';
+      for (const x of rows) {
+        const c = el('div', '', box, 'card'), ic = isPaid(x) ? '✅' : x.status === 'failed' ? '❌' : '⏳';
+        const cb = el('input', '', c); cb.type = 'checkbox'; cb.checked = sel.has(x.token); cb.style.cssText = 'width:auto;margin:0 10px 0 0';
+        cb.onchange = () => { cb.checked ? sel.add(x.token) : sel.delete(x.token); draw(); };
+        el('b', ic + ' ' + (x.username || '(amefutwa)') + ' — ' + x.plan + ' (' + x.days + ' siku) — ' + x.price.toLocaleString() + '/=', c);
+        el('small', x.phone + ' · ' + new Date(x.created * 1000).toLocaleString() + ' · ' + x.status + (isPaid(x) ? ' · imelipwa ' + new Date(x.updated * 1000).toLocaleString() : ''), c);
+        if (!isPaid(x)) button('✔ Thibitisha (nimeona pesa)', async () => { if (!confirm('Washa VIP kwa ' + (x.username || '') + '?')) return; await api('orders/' + x.token + '/confirm', 'POST', {}); await show('orders'); }, c);
+        if (x.status === 'pending') button('Weka kama imeshindwa', async () => { await api('orders/' + x.token + '/fail', 'POST', {}); await show('orders'); }, c, 'r');
+        button('Futa', () => del([x.token]), c, 'r');
+      }
+      if (!rows.length) el('div', 'Hakuna oda zinazolingana.', box, 'card');
+    };
+    search.oninput = stf.onchange = srt.onchange = draw; draw();
+  } else if (k === 'backup') {
+    const b = await api('backups'), mb = n => (n / 1048576).toFixed(1) + ' MB';
+    const c1 = el('div', '', view, 'card'); el('b', '💾 Backup — story.tar.gz ina KILA KITU (hadithi, wateja, malipo, mipangilio, audio)', c1);
+    el('small', 'Folda: ' + b.dir + ' · Backup ya mwisho: ' + (b.last || 'bado') + ' (EAT) · Nafasi iliyobaki: ' + mb(b.free), c1);
+    el('small', 'Login ya admin haimo kwenye backup (inabaki kwenye server hii).', c1);
+    button('💾 Backup sasa', async () => { const r = await api('backup/now', 'POST', {}); alert('Imekamilika: ' + r.name + ' (' + mb(r.size) + ')'); await show('backup'); }, c1);
+    const f = {mode: b.mode, val: b.val, bkeep: b.keep, on: b.tg.on, chat: b.tg.chat, thread: b.tg.thread, source: b.tg.src, keep: b.tg.keep, token: ''};
+    const c2 = el('div', '', view, 'card'); el('b', '⏱ Wakati wa backup + 📨 Telegram', c2);
+    el('small', 'Kila backup pia inatumwa Telegram. Wakati: dakika / saa / kila siku (saa za EAT, mfano 03:00 au 08:00,20:00).', c2);
+    const mode = el('select', '', c2); for (const [v, t] of [['off', 'Zimwa'], ['min', 'Kila dakika N'], ['hour', 'Kila saa N'], ['daily', 'Kila siku saa (EAT)']]) el('option', t, mode).value = v;
+    mode.value = f.mode; mode.onchange = () => { f.mode = mode.value; };
+    const inp = (key, hint, type = 'text', secret) => {
+      el('small', hint, c2); const x = el('input', '', c2); x.type = secret ? 'password' : type; if (secret) { x.autocomplete = 'new-password'; x.placeholder = b.tg.token_set ? '•••••• (imehifadhiwa — acha tupu kuendelea nayo; andika - kuondoa)' : ''; } else x.value = f[key] ?? '';
+      x.oninput = () => { f[key] = x.value; };
+    };
+    inp('val', 'Thamani ya wakati (N, au saa kama 03:00)'); inp('bkeep', 'Backup ngapi zibaki kwenye server', 'number');
+    el('small', 'Telegram:', c2); const on = el('select', '', c2); for (const [v, t] of [['0', 'Telegram ZIMWA'], ['1', 'Telegram IMEWASHWA']]) el('option', t, on).value = v;
+    on.value = f.on ? '1' : '0'; on.onchange = () => { f.on = on.value === '1' ? 1 : 0; };
+    inp('token', 'Bot token (kutoka @BotFather)', 'text', true); inp('chat', 'Chat ID (namba, group inaanza na -100)'); inp('thread', 'Topic/thread ID (si lazima, 0 = hakuna)', 'number');
+    inp('source', 'Jina la source (mfano story) — ujumbe wa zamani unafutwa kwa source hii tu'); inp('keep', 'Ujumbe wa Telegram ngapi ubaki', 'number');
+    if (b.tg.last) el('small', (b.tg.last.ok ? '✅ ' : '❌ ') + b.tg.last.t + ' — ' + b.tg.last.msg, c2);
+    button('💾 Hifadhi', async () => { await api('tg/save', 'POST', f); alert('Imehifadhiwa'); await show('backup'); }, c2);
+    button('📨 Jaribu Telegram', async () => { await api('tg/save', 'POST', f); await api('tg/test', 'POST', {}); alert('Ujumbe wa majaribio umetumwa ✅'); }, c2);
+    const c3 = el('div', '', view, 'card'); el('b', '📂 Rejesha kutoka faili (story.tar.gz)', c3);
+    el('small', 'Inabadilisha hadithi, wateja, malipo, mipangilio na audio zote. Backup ya sasa inafanywa kwanza kama usalama.', c3);
+    const up = el('input', '', c3); up.type = 'file'; up.accept = '.gz,.tar.gz';
+    button('⬆ Pakia na rejesha', async () => {
+      const file = up.files[0]; if (!file) throw Error('Chagua faili kwanza');
+      if (prompt('Kila kitu cha sasa kitabadilishwa na faili hili. Andika RESTORE kuthibitisha') !== 'RESTORE') return;
+      const u = Array.from(crypto.getRandomValues(new Uint8Array(8))).map(x => x.toString(16).padStart(2, '0')).join('');
+      const SZ = 4 * 1048576;
+      for (let i = 0, p = 0; p < file.size; i++, p += SZ) await request('/api/backup/chunk/' + u + '/' + i, {method: 'POST', body: file.slice(p, p + SZ), headers: {Authorization: 'Bearer ' + token}});
+      await api('backup/restore', 'POST', {u, confirm: 'RESTORE'}); alert('Imerejeshwa ✅ Ukurasa utapakiwa upya.'); location.reload();
+    }, c3);
+    el('h2', 'Backup zilizopo (' + b.items.length + ')');
+    for (const x of [{name: 'story.tar.gz', size: null, t: b.last, kind: 'mpya kabisa'}, ...b.items]) {
+      const c = el('div', '', view, 'card'); el('b', x.name, c);
+      el('small', (x.size != null ? mb(x.size) + ' · ' : '') + x.t + ' · ' + x.kind, c);
+      button('⬇ Pakua', async () => {
+        const r = await fetch('/api/backup/get/' + x.name, {headers: {Authorization: 'Bearer ' + token}}); if (!r.ok) throw Error('Imeshindikana kupakua');
+        const bl = await r.blob(), l = document.createElement('a'); l.href = URL.createObjectURL(bl); l.download = x.name; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 60000);
+      }, c);
+      button('♻️ Rejesha', async () => {
+        if (prompt('Kila kitu cha sasa kitabadilishwa na ' + x.name + '. Andika RESTORE kuthibitisha') !== 'RESTORE') return;
+        await api('backup/restore', 'POST', {name: x.name, confirm: 'RESTORE'}); alert('Imerejeshwa ✅'); location.reload();
+      }, c);
+      if (x.size != null) button('Futa', async () => { if (!confirm('Futa ' + x.name + '?')) return; await api('backup/delete', 'POST', {name: x.name}); await show('backup'); }, c, 'r');
+    }
+  } else if (k === 'banners') {
+    const list = await api('banners');
+    const PL = {juu: '🔝 Juu ya ukurasa wa mwanzo (slider)', kati: '📍 Katikati ya ukurasa wa mwanzo', gundua: '🔎 Juu ya ukurasa wa Gundua', popup: '💥 Poster ya kujitokeza (mara 1 kwa siku kwa mgeni)', arifa: '🔔 Arifa (mstari wa maandishi juu ya tovuti)'};
+    const b = banner || (banner = {place: 'juu', active: 1, sort: 0, title: '', text: '', btn: '', link: '', starts: 0, ends: 0});
+    const loc = t => t ? new Date(t * 1000 - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+    const card = el('div', '', view, 'card'); el('b', b.id ? '✏️ Hariri bango #' + b.id : '➕ Bango / poster mpya', card);
+    el('small', 'Mahali litakapoonekana:', card);
+    const pl = el('select', '', card); for (const [v, t] of Object.entries(PL)) el('option', t, pl).value = v; pl.value = b.place;
+    const note = el('small', '', card), imgBox = el('div', '', card);
+    el('small', b.id && b.has_image ? 'Picha ipo. Chagua nyingine kubadilisha:' : 'Picha ya bango / poster (jpeg, png, webp). Slider: picha pana (mfano 1600×700). Popup: inaweza kuwa wima.', imgBox);
+    const fi = el('input', '', imgBox); fi.type = 'file'; fi.accept = 'image/*';
+    const prev = el('img', '', imgBox); prev.style.cssText = 'max-width:100%;max-height:220px;border-radius:10px;display:none;margin-bottom:10px';
+    if (b.id && b.has_image) { prev.style.display = 'block'; thumb(prev, b.id, b.updated); }
+    fi.onchange = async () => { try { if (!fi.files[0]) return; b.image = await shrink(fi.files[0], 1600, 0.82); prev.src = b.image; prev.style.display = 'block'; } catch (e) { alert('Picha imeshindikana'); } };
+    const sync = () => { b.place = pl.value; imgBox.hidden = b.place === 'arifa'; note.textContent = b.place === 'arifa' ? 'Arifa haina picha: andika kichwa na/au maelezo. Mteja anaweza kuifunga.' : 'Maandishi hapa chini ni ya hiari ikiwa picha ya poster tayari ina maandishi.'; };
+    pl.onchange = sync; sync();
+    const inp = (hint, key, tag = 'input', type = 'text') => { el('small', hint, card); const f = el(tag, '', card); if (tag === 'input') f.type = type; f.value = b[key] || ''; f.oninput = () => { b[key] = f.value; }; return f; };
+    inp('Kichwa (si lazima)', 'title'); inp('Maelezo mafupi (si lazima)', 'text', 'textarea').rows = 2; inp('Maandishi ya kitufe, mfano "Soma sasa" (si lazima)', 'btn');
+    el('small', 'Likipobonyezwa linaenda wapi?', card);
+    const m = /^#\/s\/(\d+)$/.exec(b.link || '');
+    const lt = el('select', '', card); for (const [v, t] of [['', 'Hakuna kiungo (picha tu)'], ['story', 'Hadithi ya website'], ['url', 'Tovuti nyingine (https://...)']]) el('option', t, lt).value = v;
+    lt.value = !b.link ? '' : m ? 'story' : 'url';
+    const ls = el('select', '', card); for (const s of stories) el('option', '#' + s.id + ' · ' + (s.title || ''), ls).value = s.id; if (m) ls.value = m[1];
+    const lu = el('input', '', card); lu.placeholder = 'https://...'; lu.value = !m && b.link ? b.link : '';
+    const lsync = () => { ls.hidden = lt.value !== 'story'; lu.hidden = lt.value !== 'url'; }; lt.onchange = lsync; lsync();
+    el('small', 'Aanze kuonekana (si lazima):', card); const st = el('input', '', card); st.type = 'datetime-local'; st.value = loc(b.starts);
+    el('small', 'Aishe kuonekana (si lazima):', card); const en = el('input', '', card); en.type = 'datetime-local'; en.value = loc(b.ends);
+    el('small', 'Mpangilio (namba ndogo inaonekana kwanza):', card); const so = el('input', '', card); so.type = 'number'; so.value = b.sort || 0;
+    const ac = el('select', '', card); for (const [v, t] of [['1', 'Limewashwa'], ['0', 'Limezimwa (halionekani)']]) el('option', t, ac).value = v; ac.value = b.active ? '1' : '0';
+    button('💾 Hifadhi', async () => {
+      const body = {...b, place: pl.value, link: lt.value === 'story' ? '#/s/' + ls.value : lt.value === 'url' ? lu.value.trim() : '', starts: st.value ? Math.floor(new Date(st.value) / 1000) : 0,
+        ends: en.value ? Math.floor(new Date(en.value) / 1000) : 0, sort: +so.value || 0, active: +ac.value};
+      if (lt.value === 'story' && !stories.length) throw Error('Hakuna hadithi za kuunganisha');
+      await api('banners' + (b.id ? '/' + b.id : ''), b.id ? 'PUT' : 'POST', body); banner = null; await show('banners');
+    }, card);
+    if (b.id) button('Ghairi', async () => { banner = null; await show('banners'); }, card, 'r');
+    el('h2', 'Mabango yaliyopo (' + list.length + ')');
+    const now = Date.now() / 1000;
+    for (const x of list) {
+      const c = el('div', '', view, 'card');
+      const state = !x.active ? '⏸ Limezimwa' : x.starts > now ? '🕓 Linasubiri kuanza' : x.ends && x.ends <= now ? '⌛ Limeisha muda' : '🟢 Linaonekana sasa';
+      if (x.has_image) { const im = el('img', '', c); im.style.cssText = 'max-width:100%;max-height:120px;border-radius:10px;display:block;margin-bottom:8px'; thumb(im, x.id, x.updated); }
+      el('b', x.title || (x.place === 'arifa' ? x.text : '(bila kichwa)'), c);
+      el('small', state + ' · ' + PL[x.place] + ' · bonyezo: ' + (x.clicks || 0) + (x.link ? ' · ' + x.link : ''), c);
+      if (x.starts || x.ends) el('small', (x.starts ? 'Kuanza: ' + new Date(x.starts * 1000).toLocaleString() : '') + (x.ends ? ' · Kuisha: ' + new Date(x.ends * 1000).toLocaleString() : ''), c);
+      button('Hariri', async () => { banner = {...x}; await show('banners'); scrollTo(0, 0); }, c);
+      button(x.active ? 'Zima' : 'Washa', async () => { await api('banners/' + x.id, 'PUT', {...x, active: x.active ? 0 : 1}); await show('banners'); }, c);
+      button('Futa', async () => { if (!confirm('Futa bango hili?')) return; await api('banners/' + x.id, 'DELETE'); await show('banners'); }, c, 'r');
+    }
+    if (!list.length) el('div', 'Hakuna mabango bado. Tengeneza la kwanza hapo juu.', view, 'card');
+  } else if (k === 'users') {
+    const users = await api('users');
+    el('div', 'Jumla ya wateja: ' + users.length, view, 'card');
+    for (const u of users) {
+      const c = el('div', '', view, 'card');
+      const vipOn = u.vip_until > Date.now() / 1000;
+      el('b', u.username + (vipOn ? '  ★ VIP' : ''), c);
+      el('small', 'Alijiunga: ' + new Date(u.created * 1000).toLocaleDateString() + (vipOn ? ' · VIP hadi ' + new Date(u.vip_until * 1000).toLocaleDateString() : ''), c);
+      for (const days of [30, 90, 365]) button('+' + days + ' siku VIP', async () => { await api('users/' + u.id + '/vip', 'POST', {days}); await show('users'); }, c);
+      if (vipOn) button('Ondoa VIP', async () => { await api('users/' + u.id + '/vip', 'POST', {days: 0}); await show('users'); }, c, 'r');
+      button('Badilisha password', async () => {
+        const p = prompt('Password mpya (angalau 6) ya ' + u.username);
+        if (!p) return;
+        await api('users/' + u.id + '/password', 'POST', {password: p}); alert('Imebadilishwa');
+      }, c);
+      button('Futa', async () => {
+        if (!confirm('Futa akaunti ya "' + u.username + '"?')) return;
+        await api('users/' + u.id, 'DELETE'); await show('users');
+      }, c, 'r');
+    }
+  } else {
+    const search = el('input'); search.placeholder = '🔎 Tafuta';
+    const box = el('div');
+    const draw = () => {
+      box.textContent = '';
+      for (const s of stories.filter(s => (s.title || '').toLowerCase().includes(search.value.toLowerCase()))) {
+        const c = el('div', '', box, 'card');
+        el('b', s.title || '(bila kichwa)', c); el('small', [s.category, s.author, s.access === 'vip' ? '★ VIP' : 'bure', (s.nchap || 1) + ' sura', (s.views || 0) + ' wasomaji'].filter(Boolean).join(' · '), c);
+        button('Hariri', async () => { editing = await api('stories/' + s.id); return show('write'); }, c);
+        button('Futa', async () => {
+          if (!confirm('Futa "' + s.title + '"?')) return;
+          await api('stories/' + s.id, 'DELETE'); await show('list');
+        }, c, 'r');
+      }
+    };
+    search.oninput = draw; draw();
+  }
+}
+token ? api('session').then(() => show('dash')).catch(() => logout()) : login();
+</script></body></html>
