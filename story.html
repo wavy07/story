@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="sw" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="description" content="Gundua hadithi za kusisimua za Kiswahili. Mapenzi, drama, uhalifu na zaidi.">
+<title>Hadithi — Soma Hadithi Bora za Kiswahili</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--card:#151417;--card2:#1e1b20;--line:#2b282d;--ink:#fff6ea;--mute:#a9a3a9;--red:#c8281e;--red2:#e0452b;--gold:#e0b45a;--green:#1f7a52;--blue:#2b6ea8;--hero:#4f1a20;--band:#1a0d0c}
+html[data-theme=light]{--bg:#faf6ef;--card:#fff;--card2:#f1ebe1;--line:#e3dacb;--ink:#241c16;--mute:#7a6f64;--hero:#f3d9cf;--band:#f0e3cf}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3,.serif{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.15;margin:0}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.logo{display:flex;align-items:center;gap:12px;font:800 1.45rem Figtree;letter-spacing:.02em}
+.logo b{width:42px;height:34px;border-radius:4px;background:#120808;display:grid;place-items:center;color:var(--red);font-size:1.3rem}
+.sp{flex:1}.ib{background:none;border:0;padding:8px;font-size:1.35rem;border-radius:50%}
+.band{height:54px;border-block:1px solid #5b2a1a;background:var(--band) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='54'%3E%3Crect width='90' height='54' fill='%23250c0a'/%3E%3Cpath d='M45 3 85 27 45 51 5 27Z' fill='%23c8281e' stroke='%23e0b45a' stroke-width='2'/%3E%3Cpath d='M45 12 71 27 45 42 19 27Z' fill='%230a0a0b' stroke='%23e0b45a'/%3E%3Cpath d='M45 21 55 27 45 33 35 27Z' fill='%23e0b45a'/%3E%3Cpath d='M0 27h5M85 27h5' stroke='%23e0b45a' stroke-width='2'/%3E%3C/svg%3E") repeat-x center/auto 54px}
+/* chips + buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:13px 20px;font-weight:700;background:linear-gradient(135deg,var(--red2),#b5173f);color:#fff}
+.btn.o{background:#0006;border:1px solid var(--gold);color:var(--ink)}.btn.sq{padding:13px 15px}
+.btn.g{background:#0d2f20;color:#35d388;border:1px solid #1d5a3d}.btn.s{padding:9px 14px;border-radius:999px}
+.chip{display:inline-block;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:11px 20px;font-weight:500;white-space:nowrap}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.lbl{font-weight:800;letter-spacing:.14em;font-size:.82rem;text-transform:uppercase;color:var(--mute);margin:26px 0 12px;display:flex;gap:8px;align-items:center}
+/* hero */
+.hero{position:relative;min-height:560px;display:flex;align-items:flex-end;background:#120a0a center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a0a0b33,#0a0a0b 100%)}
+.hcard{position:relative;margin:0 0 30px;width:100%;border:1px solid #6b3b2a;border-radius:26px;padding:28px 24px;background:linear-gradient(180deg,#2a0f12e6,#160b0cf2);box-shadow:0 20px 60px #000a;color:#fff6ea}
+.hcard .k{color:var(--red2);font-weight:800;letter-spacing:.1em;font-size:.95rem}
+.hcard h1{font-size:clamp(2rem,7vw,3.4rem);text-transform:uppercase;margin:10px 0}
+.hcard p{margin:8px 0}.hcard .m{opacity:.8;display:flex;gap:8px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #6b4a2a;border-radius:999px;padding:9px 18px;margin-top:16px;background:#0008;font-size:.95rem}.pill:before{content:"";width:9px;height:9px;border-radius:50%;background:#2ecc71}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+/* sections */
+.sec{margin:48px 0 0}.sec .top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px}
+.sec small{color:var(--gold);font-weight:800;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px}
+.sec h2{font-size:2rem}.all{color:var(--red2);font-weight:800;letter-spacing:.08em;font-size:.95rem}
+.tag{display:inline-block;background:var(--card2);border-radius:999px;padding:8px 16px;font-weight:800;letter-spacing:.1em;font-size:.85rem;text-transform:uppercase;color:var(--mute);margin-top:48px}
+.rail{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px;scroll-snap-type:x proximity}
+.rc{flex:0 0 clamp(190px,40vw,270px);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;scroll-snap-align:start;position:relative;min-height:230px}
+.rc .cv{aspect-ratio:5/3}.rc .in{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px}
+.rc h3{font-size:1.05rem;text-transform:uppercase;font-weight:500}.rc .ct{display:flex;justify-content:space-between;align-items:center;color:var(--mute)}
+.rank{background:#c37d1a;color:#fff;font-weight:800;border-radius:8px;padding:2px 12px}
+.dots{position:absolute;top:8px;right:6px;z-index:2;background:none;border:0;color:#fff;font-size:1.3rem;padding:6px;text-shadow:0 1px 6px #000}
+.cv{position:relative;background:#222;overflow:hidden}.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{width:100%;height:100%;display:grid;place-items:center;padding:12px;text-align:center;font:500 1.2rem Newsreader,serif;color:#fff;min-height:100px}
+/* grid cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:22px 18px}
+.gc .cv{aspect-ratio:3/4;border-radius:22px;border:1px solid var(--line)}.gc h3{font-size:1.5rem;margin:12px 0 4px;font-weight:700}
+.gc .mt{color:var(--mute);display:flex;gap:8px;align-items:center}
+.bd{position:absolute;z-index:1;border-radius:999px;padding:5px 14px;font-weight:800;font-size:.9rem;color:#fff}
+.bd.g{background:var(--green);left:14px;bottom:14px}.bd.b{background:var(--blue);right:14px;top:14px}
+.bd.v{background:#8a6a1e;left:14px;top:14px}.bd.a{background:#a31616;left:14px;top:48px}
+/* category tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{position:relative;height:136px;border-radius:22px;overflow:hidden;background:#241d22 center/cover;display:flex;align-items:flex-end;padding:16px;font:500 1.4rem Newsreader,serif;color:#fff}
+.tile:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0003,#000b)}.tile>*{position:relative}.tile .i{position:absolute;top:16px;left:16px;font-size:1.6rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:26px 10px;margin:46px 0}
+.stats div{display:flex;gap:14px;align-items:center}.stats svg{font-size:2.3rem;color:var(--gold)}
+.stats b{display:block;font:800 1.9rem Figtree;line-height:1}.stats span{color:var(--mute);letter-spacing:.14em;font-size:.95rem;font-weight:500}
+footer{border-top:1px solid var(--line);text-align:center;padding:44px 18px 28px;color:var(--mute)}
+footer .logo2{color:var(--red);font-weight:800;letter-spacing:.06em}footer nav{display:flex;gap:20px;justify-content:center;margin:20px 0}
+/* browse */
+.bh{background:var(--hero);border-radius:28px;padding:30px 26px;margin-top:26px}.bh .k{color:var(--red2);font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.bh h1{font-size:clamp(2.2rem,8vw,3.4rem);margin:10px 0 14px}.bh p{color:#d4c3c3;font-size:1.1rem}
+html[data-theme=light] .bh p{color:#6d4d45}
+.sc{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.sc span{background:#ffffff14;border-radius:999px;padding:10px 20px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}.sc b{color:var(--ink);font-size:1.4rem;margin-right:8px}
+.search{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card2);border-radius:20px;padding:0 18px;margin:26px 0 18px;color:var(--red2)}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:inherit;padding:19px 0;font-size:1.1rem}
+.srt{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.srt .lbl{margin:0}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:34px 0 16px;gap:10px;flex-wrap:wrap}.sh h2{font-size:2rem}.sh span{color:var(--mute)}
+/* detail / reader / forms */
+.ban{position:relative;border-radius:26px;overflow:hidden;margin-top:20px;min-height:260px;background:#222 center/cover}
+.ban:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#0a0a0bf2)}.ban .in{position:absolute;left:0;right:0;bottom:0;padding:22px;color:#fff}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin:18px 0}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:15px 4px;border-bottom:1px solid var(--line)}
+.read{max-width:720px;margin:auto}.read .text{white-space:pre-wrap;overflow-wrap:anywhere;font:400 19px/1.85 Newsreader,Georgia,serif}
+.read img.pic{display:block;width:100%;border-radius:14px;margin:16px 0}audio{width:100%;margin:14px 0}
+html[data-theme=dark] .read.kitabu{background:#f6f1e6;color:#231f1a;border-radius:20px;padding:22px}
+.read h2{color:var(--gold);font-size:1.6rem;margin:18px 0 6px}
+input.f,select.f{width:100%;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:15px 16px;font:inherit;margin:6px 0}
+.err{color:#ff8a80;min-height:1.4em}.mut{color:var(--mute)}.cen{text-align:center}
+.empty{display:grid;place-items:center;text-align:center;min-height:62vh;gap:6px}.empty .ic{width:104px;height:104px;border-radius:50%;background:#1c0b0b;color:var(--red);display:grid;place-items:center;font-size:3rem;margin-bottom:18px}
+.seg{display:flex;gap:8px;margin:22px 0}.seg .chip{flex:1;text-align:center}
+.row{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.row .cv{width:64px;height:84px;border-radius:12px;flex:none}
+/* bottom UI */
+.tab{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tab a{flex:1;text-align:center;padding:14px 0 10px;color:var(--mute);font-weight:500;position:relative;font-size:.95rem}.tab a svg{display:block;margin:0 auto 4px;font-size:1.7rem}
+.tab a.on{color:var(--ink);font-weight:700}.tab a.on:before{content:"";position:absolute;top:-1px;left:25%;right:25%;height:4px;background:var(--red);border-radius:0 0 4px 4px}
+.bn{position:fixed;left:14px;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:25;background:#8a1410;border:1px solid var(--red);border-radius:999px;padding:8px 10px 8px 22px;display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;max-width:640px;margin:auto}
+.bn span{flex:1}.bn button.j{border:1px solid #ff9a8a;background:none;border-radius:999px;padding:14px 22px;color:#fff;font-weight:800}.bn button.x{background:none;border:0;font-size:1.3rem;color:#fff;padding:8px 14px}
+.pop{position:absolute;z-index:40;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:6px;min-width:170px;box-shadow:0 10px 30px #000a}.pop button{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 14px;border-radius:10px;color:var(--ink)}
+.pop button:hover{background:#ffffff12}
+/* mabango / posters / arifa */
+.bnr{margin:22px 0 0}.bnr .trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:22px;border:1px solid var(--line);background:#222}
+.bnr .trk::-webkit-scrollbar{display:none}
+.bnr .sl{flex:0 0 100%;scroll-snap-align:center;position:relative;display:block;aspect-ratio:16/7;min-height:150px;overflow:hidden}
+.bnr .sl img{width:100%;height:100%;object-fit:cover;display:block}
+.bnr .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;background:linear-gradient(180deg,#0000,#000d);color:#fff}
+.bnr .cap b{display:block;font:500 clamp(1.2rem,4vw,1.9rem) Newsreader,Georgia,serif;line-height:1.15}.bnr .cap span{display:block;opacity:.92;margin-top:2px}
+.bnr .cap i{display:inline-block;margin-top:10px;background:var(--red);border-radius:999px;padding:7px 18px;font-style:normal;font-weight:800;font-size:.9rem}
+.bnr .dt{display:flex;gap:6px;justify-content:center;margin-top:10px}.bnr .dt u{width:8px;height:8px;border-radius:99px;background:var(--line);text-decoration:none;transition:.2s}.bnr .dt u.on{background:var(--red);width:22px}
+.arifa{background:linear-gradient(90deg,#8a1410,#c8281e);color:#fff;padding:9px 12px;display:flex;gap:8px;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:.95rem}
+.arifa span{flex:1;max-width:900px}.arifa a{text-decoration:underline;font-weight:800}.arifa button{background:none;border:0;color:#fff;font-size:1.1rem;padding:2px 8px}
+.pp{position:fixed;inset:0;background:#000c;z-index:99;display:flex;align-items:center;justify-content:center;padding:16px}
+.pp .pb{position:relative;max-width:440px;width:100%;max-height:92vh;overflow:auto;background:var(--card);border-radius:22px;border:1px solid var(--line)}
+.pp img{display:block;width:100%;max-height:72vh;object-fit:contain;background:#000}
+.pp .x{position:absolute;top:8px;right:8px;background:#000a;color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:1.1rem;z-index:1}.pp .pi{padding:14px 16px 18px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const I = {
+  home: '<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+  login: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  book: '<path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/>',
+  moon: '<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  heart: '<path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.700-8 11-8 11z"/>',
+  mask: '<path d="M3 5c4 1 14 1 18 0v6c0 5-4 9-9 9s-9-4-9-9zM8 10h.01M16 10h.01M8.500 15c2 1.500 5 1.500 7 0"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/>',
+  bank: '<path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-7 10 7z"/>',
+  pen: '<path d="M12 20h9M16.500 3.500a2.100 2.100 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  users: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a6 6 0 0 0-4-5.600"/>',
+  doc: '<path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 13.500l6.800 4M15.400 6.500l-6.800 4"/>',
+  wa: '<path d="M3 21l1.700-5A9 9 0 1 1 8 19.300z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.500-2.500-2.500l1-1-1-2z"/>',
+  back: '<path d="M15 18l-6-6 6-6"/>', sliders: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  tag: '<path d="M20.600 13.400l-7.200 7.200a2 2 0 0 1-2.800 0L3 13V3h10l7.600 7.600a2 2 0 0 1 0 2.800zM7.500 7.500h.01"/>',
+  tree: '<path d="M12 22V12M12 12c-4 0-7-2-7-5 3 0 5 1 7 3 2-2 4-3 7-3 0 3-3 5-7 5zM8 22h8"/>'
+};
+const ico = n => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'i'); s.innerHTML = I[n] || ''; return s; };
+const h = (tag, p = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(p || {})) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e[k] = v; else if (k === 'style') e.style.cssText = v; else e.setAttribute(k, v); }
+  for (const c of kids.flat(9)) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+};
+const app = document.getElementById('app');
+let site = {name: 'Hadithi', stats: {}, pages: {}, guest_browse: true, free_credit: true}, me = null, stories = [], lib = {saved: [], reading: []};
+let keepScroll = false;
+const S = {q: '', sort: 'Maarufu', aina: 'Zote', hali: 'Zote', tag: ''};
+const bts = [];  // vipima-muda vya slider (vinafutwa kila ukurasa unapobadilika)
+const okLink = l => /^(#\/|https?:\/\/)/.test(l || '');
+const lnk = b => okLink(b.link) ? {href: b.link, ...(/^https?:/.test(b.link) ? {target: '_blank', rel: 'noopener noreferrer'} : {})} : {};
+const bclick = b => { fetch('/api/banners/' + b.id + '/click', {method: 'POST', keepalive: true}).catch(() => {}); };
+const capOf = b => b.title || b.text || (b.btn && okLink(b.link));
+const fmt = n => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n || 0);
+const tagsOf = s => (s.tags || '').split(',').filter(Boolean);
+const recent = s => (s.updated || s.created || 0) > Date.now() / 1000 - 14 * 86400;
+const doneS = s => s.status === 'imekamilika';
+
+async function api(path, method = 'GET', body) {
+  const r = await fetch('/api/' + path, {method, body: body && JSON.stringify(body)});
+  let d = {}; try { d = await r.json(); } catch (e) {}
+  if (!r.ok) { const e = Error(d.error || 'Kosa ' + r.status); e.status = r.status; e.data = d; throw e; }
+  return d;
+}
+const theme = (t) => { document.documentElement.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {} };
+try { theme(localStorage.getItem('theme') || 'dark'); } catch (e) {}
+
+/* ---------- vipande vya pamoja ---------- */
+function cover(s, cls = '') {
+  const box = h('div', {class: 'cv ' + cls});
+  if (s.has_cover) box.append(h('img', {src: '/api/cover/' + s.id + '?v=' + (s.updated || 0), alt: '', loading: 'lazy'}));
+  else { const hue = (s.id * 47) % 360; box.append(h('div', {class: 'ph', style: `background:linear-gradient(135deg,hsl(${hue} 55% 24%),hsl(${hue + 40} 60% 10%))`}, s.title)); }
+  return box;
+}
+function badges(s, box) {
+  if (doneS(s)) box.append(h('span', {class: 'bd g'}, 'Imekamilika'));
+  if (recent(s)) box.append(h('span', {class: 'bd b'}, 'Imesasishwa'));
+  if (s.access === 'vip') box.append(h('span', {class: 'bd v'}, '★ VIP'));
+  if (s.adult) box.append(h('span', {class: 'bd a'}, '18+'));
+}
+function gridCard(s) {
+  const c = cover(s); badges(s, c);
+  return h('a', {class: 'gc', href: '#/s/' + s.id}, c, h('h3', {}, s.title), h('div', {class: 'mt'}, s.category || '', ' · ', ico('eye'), ' ', fmt(s.views)));
+}
+function railCard(s, rank) {
+  const c = cover(s);
+  const card = h('div', {class: 'rc'}, c);
+  card.append(h('button', {class: 'dots', 'aria-label': 'Zaidi', onclick: e => { e.stopPropagation(); pop(e.currentTarget, s); }}, '⋮'));
+  const a = h('a', {href: '#/s/' + s.id, class: 'in'}, h('h3', {}, s.title), h('div', {class: 'ct'}, h('span', {}, s.category || ''), rank ? h('span', {class: 'rank'}, '#' + rank) : ''));
+  card.append(a); return card;
+}
+function pop(btn, s) {
+  document.querySelectorAll('.pop').forEach(p => p.remove());
+  const r = btn.getBoundingClientRect(), m = h('div', {class: 'pop', style: `top:${r.bottom + scrollY}px;left:${Math.max(8, Math.min(r.right - 180, innerWidth - 190))}px`},
+    h('button', {onclick: () => { location.hash = '#/s/' + s.id; }}, 'Maelezo'),
+    h('button', {onclick: () => { m.remove(); toggleSave(s.id); }}, lib.saved.includes(s.id) ? 'Ondoa kwenye Maktaba' : 'Hifadhi kwenye Maktaba'));
+  document.body.append(m); setTimeout(() => addEventListener('click', () => m.remove(), {once: true}), 0);
+}
+async function toggleSave(id) {
+  if (!me) { location.hash = '#/me'; return; }
+  const d = await api('stories/' + id + '/save', 'POST', {});
+  lib.saved = d.saved ? [id, ...lib.saved] : lib.saved.filter(x => x !== id);
+  keepScroll = true; route();
+}
+function banners(place) {  // slider ya mabango/posters ya mahali husika
+  const list = (site.banners || []).filter(b => b.place === place && b.img);
+  if (!list.length) return '';
+  const trk = h('div', {class: 'trk'}, list.map(b => h(okLink(b.link) ? 'a' : 'div', {class: 'sl', onclick: () => bclick(b), ...lnk(b)},
+    h('img', {src: '/api/bannerimg/' + b.id + '?v=' + b.v, alt: b.title || 'Bango', loading: 'lazy'}),
+    capOf(b) ? h('div', {class: 'cap'}, b.title ? h('b', {}, b.title) : '', b.text ? h('span', {}, b.text) : '', b.btn && okLink(b.link) ? h('i', {}, b.btn) : '') : '')));
+  const box = h('section', {class: 'bnr'}, trk);
+  if (list.length > 1) {
+    const dt = h('div', {class: 'dt'}, list.map((_, i) => h('u', {class: i ? '' : 'on'}))), at = () => Math.round(trk.scrollLeft / (trk.clientWidth || 1));
+    trk.onscroll = () => [...dt.children].forEach((d, j) => { d.className = j === at() ? 'on' : ''; });
+    bts.push(setInterval(() => { if (trk.isConnected && !document.hidden) trk.scrollTo({left: ((at() + 1) % list.length) * trk.clientWidth, behavior: 'smooth'}); }, 5000));
+    box.append(dt);
+  }
+  return box;
+}
+function arifaBar() {  // arifa: mstari wa maandishi juu ya tovuti
+  const b = (site.banners || []).find(x => x.place === 'arifa' && !sessionStorage.getItem('ar' + x.id));
+  if (!b) return '';
+  const msg = [b.title, b.text].filter(Boolean).join(' — '), bar = h('div', {class: 'arifa'}, h('span', {}, okLink(b.link) ? h('a', {onclick: () => bclick(b), ...lnk(b)}, '🔔 ' + msg + (b.btn ? ' · ' + b.btn : '')) : '🔔 ' + msg),
+    h('button', {'aria-label': 'Funga', onclick: () => { sessionStorage.setItem('ar' + b.id, '1'); bar.remove(); }}, '✕'));
+  return bar;
+}
+function popup() {  // poster ya kujitokeza: mara 1 kwa siku kwa kila bango
+  if (!me && !site.guest_browse || /^#\/r\//.test(location.hash)) return;
+  const seen = id => { try { return Date.now() - (+localStorage.getItem('pp' + id) || 0) < 864e5; } catch (e) { return !!sessionStorage.getItem('pp' + id); } };
+  const b = (site.banners || []).filter(x => x.place === 'popup' && x.img).find(x => !seen(x.id));
+  if (!b) return;
+  try { localStorage.setItem('pp' + b.id, Date.now()); } catch (e) { sessionStorage.setItem('pp' + b.id, '1'); }
+  const close = () => ov.remove(), has = b.title || b.text || okLink(b.link);
+  const ov = h('div', {class: 'pp', onclick: e => { if (e.target === ov) close(); }}, h('div', {class: 'pb'},
+    h('button', {class: 'x', 'aria-label': 'Funga', onclick: close}, '✕'), h('img', {src: '/api/bannerimg/' + b.id + '?v=' + b.v, alt: b.title || 'Poster'}),
+    has ? h('div', {class: 'pi'}, b.title ? h('h3', {style: 'font-size:1.5rem'}, b.title) : '', b.text ? h('p', {class: 'mut'}, b.text) : '',
+      okLink(b.link) ? h('a', {class: 'btn', onclick: () => { bclick(b); close(); }, ...lnk(b)}, b.btn || 'Fungua') : '') : ''));
+  document.body.append(ov);
+}
+function shell(active, content, opts = {}) {
+  app.textContent = '';
+  const hd = h('header', {}, h('div', {class: 'wrap'},
+    h('a', {class: 'logo', href: '#/'}, h('b', {}, ico('tree')), site.name.toUpperCase()), h('div', {class: 'sp'}),
+    h('button', {class: 'ib', 'aria-label': 'Tafuta', onclick: () => { location.hash = '#/browse'; setTimeout(() => document.getElementById('q') && document.getElementById('q').focus(), 80); }}, ico('search')),
+    h('button', {class: 'ib', 'aria-label': 'Mandhari', onclick: () => theme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')}, ico('moon'))));
+  const nav = [['/', 'home', 'Nyumbani'], ['/browse', 'search', 'Gundua'], ['/library', 'bookmark', 'Maktaba'], ['/me', me ? 'user' : 'login', me ? 'Akaunti' : 'Ingia']];
+  app.append(hd, arifaBar(), content);
+  if (!opts.noFooter) app.append(foot());
+  app.append(h('div', {class: 'tab'}, nav.map(([p, ic, t]) => h('a', {href: '#' + p, class: active === p ? 'on' : ''}, ico(ic), t))));
+  if (!me && site.free_credit && !opts.noBanner && !sessionStorage.getItem('nb')) {
+    const b = h('div', {class: 'bn'}, ico('book'), h('span', {}, 'Jisajili upate hadithi moja bure'),
+      h('button', {class: 'j', onclick: () => { location.hash = '#/me?reg'; }}, 'Jisajili'),
+      h('button', {class: 'x', 'aria-label': 'Funga', onclick: () => { sessionStorage.setItem('nb', '1'); b.remove(); }}, '✕'));
+    app.append(b);
+  }
+  if (!keepScroll) scrollTo(0, 0);
+  keepScroll = false;
+}
+function foot() {
+  const wa = (site.whatsapp || '').replace(/\D/g, '');
+  return h('footer', {}, h('div', {class: 'logo2'}, site.name.toUpperCase()), h('div', {}, '© ' + new Date().getFullYear() + ' ' + site.name + ' App'),
+    h('nav', {}, [['kuhusu', 'Kuhusu'], ['masharti', 'Masharti'], ['faragha', 'Faragha']].map(([k, t]) => h('a', {href: '#/p/' + k}, t))),
+    wa ? h('a', {class: 'btn g s', href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener'}, ico('wa'), 'Wasiliana nasi') : '');
+}
+function age18(s) {
+  if (!s.adult) return true;
+  try { if (localStorage.getItem('age18')) return true; } catch (e) {}
+  if (confirm('Hadithi hii ni ya watu wazima (miaka 18+). Je, una miaka 18 au zaidi?')) { try { localStorage.setItem('age18', '1'); } catch (e) {} return true; }
+  history.back(); return false;
+}
+const readLink = s => { const r = lib.reading.find(x => x.id === s.id); return '#/r/' + s.id + '/' + (r ? r.chapter : 0); };
+
+/* ---------- Nyumbani ---------- */
+function home() {
+  const byViews = [...stories].sort((a, b) => (b.views || 0) - (a.views || 0));
+  const f = stories.find(s => s.pinned) || byViews[0];
+  const main = h('main', {}), topBn = banners('juu');
+  if (topBn) main.append(h('div', {class: 'wrap'}, topBn));
+  if (f) {
+    const rank = f.pinned ? '' : ' #1';
+    const hero = h('section', {class: 'hero', style: f.has_cover ? `background-image:url(/api/cover/${f.id}?v=${f.updated || 0})` : ''}, h('div', {class: 'wrap', style: 'position:relative'},
+      h('div', {class: 'hcard'}, h('div', {class: 'k'}, f.pinned ? 'INAYOPENDEKEZWA' : 'INAYOVUMA' + rank), h('h1', {}, f.title),
+        h('div', {}, [f.author, f.category].filter(Boolean).join(' · ')), f.summary ? h('p', {}, f.summary.slice(0, 140) + (f.summary.length > 140 ? '…' : '')) : '',
+        h('div', {class: 'm'}, ico('clock'), (f.nchap || 1) + ' sura · ' + (doneS(f) ? 'Imekamilika' : 'Inaendelea') + ' · ' + fmt(f.views) + ' wasomaji'),
+        h('div', {class: 'btns'}, h('a', {class: 'btn', href: readLink(f)}, ico('book'), f.access === 'vip' ? 'Soma sasa' : 'Soma bure'),
+          h('a', {class: 'btn o', href: '#/s/' + f.id}, ico('info'), 'Maelezo'),
+          h('button', {class: 'btn o sq', 'aria-label': 'Hifadhi', onclick: () => toggleSave(f.id)}, ico('bookmark'))),
+        !me && site.free_credit ? h('div', {class: 'pill'}, 'Jisajili · hadithi 1 nzima bure') : '')));
+    main.append(hero);
+  } else main.append(h('div', {class: 'wrap empty'}, h('h2', {}, 'Hakuna hadithi bado'), h('p', {class: 'mut'}, 'Rudi baadae.')));
+  main.append(h('div', {class: 'band'}));
+  const wrap = h('div', {class: 'wrap'}); main.append(wrap);
+  const rail = (kicker, title, list, ranked) => h('section', {class: 'sec'}, h('div', {class: 'top'}, h('div', {}, kicker ? h('small', {}, kicker) : '', h('h2', {}, title)), h('a', {class: 'all', href: '#/browse'}, 'ZOTE')),
+    h('div', {class: 'rail'}, list.map((s, i) => railCard(s, ranked ? i + 1 : 0))));
+  const trend = byViews.slice(0, 10);
+  if (trend.length) wrap.append(rail('LEO', 'Zinazovuma sasa', trend, true));
+  wrap.append(banners('kati'));
+  const day = Math.floor(Date.now() / 864e5);
+  const rest = stories.filter(s => !trend.includes(s)).sort((a, b) => ((a.id * 7919 + day * 104729) % 1009) - ((b.id * 7919 + day * 104729) % 1009)).slice(0, 10);
+  if (rest.length) { wrap.append(h('span', {class: 'tag'}, 'Mapendekezo'), rail('', 'Hadithi za kuchunguza', rest, false)); }
+  const cats = {}; for (const s of stories) if (s.category) (cats[s.category] = cats[s.category] || []).push(s);
+  const top = Object.entries(cats).sort((a, b) => b[1].length - a[1].length).slice(0, 4);
+  if (top.length) wrap.append(h('section', {class: 'sec'}, h('div', {class: 'top'}, h('h2', {}, 'Gundua kwa aina'), h('a', {class: 'all', href: '#/browse'}, 'AINA ZOTE')),
+    h('div', {class: 'tiles'}, top.map(([n, l]) => { const b = l.sort((a, c) => (c.views || 0) - (a.views || 0)).find(x => x.has_cover); return h('a', {class: 'tile', href: '#/browse?aina=' + encodeURIComponent(n), style: b ? `background-image:url(/api/cover/${b.id}?v=${b.updated || 0})` : ''}, ico(iconFor(n)), n); }))));
+  const st = site.stats || {};
+  wrap.append(h('div', {class: 'stats'}, [['book', st.stories, 'HADITHI'], ['pen', st.authors, 'WAANDISHI'], ['users', st.readers, 'WASOMAJI'], ['doc', st.chapters, 'SURA']].map(([ic, n, t]) =>
+    h('div', {}, ico(ic), h('div', {}, h('b', {}, fmt(n || 0) + (n >= 1000 ? '+' : '')), h('span', {}, t))))));
+  shell('/', main);
+}
+function iconFor(n) { n = n.toLowerCase(); return /mapenzi|love/.test(n) ? 'heart' : /drama/.test(n) ? 'mask' : /uhalifu|msisimko|siri|hofu/.test(n) ? 'shield' : /siasa|kisiasa/.test(n) ? 'bank' : 'book'; }
+
+/* ---------- Gundua ---------- */
+function browse(q) {
+  const p = new URLSearchParams(q || ''); if (p.has('aina')) { S.aina = p.get('aina'); S.hali = 'Zote'; S.tag = ''; S.q = ''; }
+  const cats = [...new Set(stories.map(s => s.category).filter(Boolean))];
+  const tc = {}; for (const s of stories) for (const t of tagsOf(s)) tc[t] = (tc[t] || 0) + 1;
+  const tags = Object.entries(tc).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0]);
+  const wrap = h('main', {class: 'wrap'});
+  wrap.append(h('div', {class: 'bh'}, h('div', {class: 'k'}, 'Gundua · Maktaba ya hadithi'), h('h1', {}, 'Gundua hadithi inayokuita.'),
+    h('p', {}, 'Tafuta kwa jina au aina. Chuja kwa mwendo wako wa kusoma—bila kupoteza muktadha.'),
+    h('div', {class: 'sc'}, h('span', {}, h('b', {}, stories.length), 'Hadithi'), h('span', {}, h('b', {}, cats.length), 'Aina'), h('span', {}, h('b', {}, tags.length), 'Lebo maarufu'))));
+  wrap.append(banners('gundua'));
+  const inp = h('input', {id: 'q', placeholder: 'Tafuta hadithi, aina...', value: S.q, 'aria-label': 'Tafuta'});
+  wrap.append(h('div', {class: 'search'}, ico('search'), inp));
+  const ctl = h('div', {}), out = h('div', {});
+  wrap.append(ctl, out);
+  const chip = (txt, on, fn) => h('button', {class: 'chip' + (on ? ' on' : ''), onclick: fn}, txt);
+  const draw = () => {
+    ctl.textContent = '';
+    ctl.append(h('div', {class: 'srt'}, h('span', {class: 'lbl'}, ico('sliders'), 'Panga kwa'), ['Maarufu', 'Mpya', 'Jina A-Z'].map(x => chip(x, S.sort === x, () => { S.sort = x; draw(); }))),
+      h('div', {class: 'lbl'}, 'Aina'), h('div', {class: 'chips row'}, ['Zote', ...cats].map(x => chip(x, S.aina === x, () => { S.aina = x; draw(); }))),
+      h('div', {class: 'lbl'}, 'Hali ya hadithi'), h('div', {class: 'chips row'}, ['Zote', 'Bure', 'Inaendelea', 'Imekamilika', '18+'].map(x => chip(x, S.hali === x, () => { S.hali = x; draw(); }))),
+      tags.length ? [h('div', {class: 'lbl'}, ico('tag'), 'Lebo maarufu'), h('div', {class: 'chips'}, tags.map(x => chip(x, S.tag === x, () => { S.tag = S.tag === x ? '' : x; draw(); })))] : '');
+    const q = S.q.toLowerCase().trim();
+    const list = stories.filter(s => (!q || [s.title, s.category, s.author, s.tags].join(' ').toLowerCase().includes(q)) && (S.aina === 'Zote' || s.category === S.aina) &&
+      (S.hali === 'Zote' || (S.hali === 'Bure' && s.access !== 'vip') || (S.hali === 'Inaendelea' && !doneS(s)) || (S.hali === 'Imekamilika' && doneS(s)) || (S.hali === '18+' && s.adult)) && (!S.tag || tagsOf(s).includes(S.tag)));
+    list.sort(S.sort === 'Mpya' ? (a, b) => (b.updated || 0) - (a.updated || 0) : S.sort === 'Jina A-Z' ? (a, b) => a.title.localeCompare(b.title) : (a, b) => (b.views || 0) - (a.views || 0));
+    out.textContent = '';
+    out.append(h('div', {class: 'sh'}, h('h2', {}, S.sort === 'Maarufu' ? 'Maarufu sasa' : S.sort === 'Mpya' ? 'Mpya' : 'Jina A-Z'), h('span', {}, 'Hadithi ' + list.length + ' · imepangwa kwa ' + (S.sort === 'Maarufu' ? 'umaarufu' : S.sort === 'Mpya' ? 'ujio mpya' : 'jina'))),
+      list.length ? h('div', {class: 'grid'}, list.map(gridCard)) : h('p', {class: 'mut cen'}, 'Hakuna hadithi zinazofanana.'));
+  };
+  inp.oninput = () => { S.q = inp.value; draw(); };
+  draw(); shell('/browse', wrap);
+}
+
+/* ---------- Maelezo ya hadithi ---------- */
+async function detail(id) {
+  const m = stories.find(s => s.id === id); if (m && !age18(m)) return;
+  let s; try { s = await api('stories/' + id); } catch (e) { return shell('/browse', h('div', {class: 'wrap empty'}, 'Hadithi haipatikani.')); }
+  const saved = lib.saved.includes(id), cur = lib.reading.find(x => x.id === id);
+  const lockedFor = c => me ? c.locked : s.access === 'vip';
+  const ban = h('div', {class: 'ban', style: s.has_cover ? `background-image:url(/api/cover/${id}?v=${s.updated || 0})` : 'background:linear-gradient(135deg,#3a1018,#0a0a0b)'}, h('div', {class: 'in'}, h('h1', {style: 'font-size:clamp(1.9rem,7vw,3rem);text-transform:uppercase'}, s.title), h('div', {}, [s.author, s.category].filter(Boolean).join(' · '))));
+  const wrap = h('main', {class: 'wrap read'}, ban);
+  wrap.append(h('div', {class: 'chips', style: 'margin:16px 0'}, s.access === 'vip' ? h('span', {class: 'chip on', style: 'background:#8a6a1e;border-color:#8a6a1e'}, '★ VIP') : h('span', {class: 'chip on', style: 'background:var(--green);border-color:var(--green)'}, 'Bure'), s.adult ? h('span', {class: 'chip on'}, '18+') : '', tagsOf(s).map(t => h('a', {class: 'chip', href: '#/browse'}, t))),
+    s.summary ? h('p', {}, s.summary) : '', h('div', {class: 'mut'}, ico('clock'), ' ' + s.chapters.length + (s.kind === 'sauti' ? ' sehemu' : ' sura') + ' · ' + (doneS(s) ? 'Imekamilika' : 'Inaendelea') + ' · ' + fmt(s.views) + ' wasomaji · ♥ ' + fmt(s.likes)),
+    h('div', {class: 'btns'}, h('a', {class: 'btn', href: '#/r/' + id + '/' + (cur ? Math.min(cur.chapter, s.chapters.length - 1) : 0)}, ico('book'), cur ? 'Endelea kusoma' : s.access === 'vip' ? 'Soma sasa' : 'Soma bure'),
+      h('button', {class: 'btn o sq', 'aria-label': 'Hifadhi', onclick: () => toggleSave(id)}, ico('bookmark'), saved ? ' Imehifadhiwa' : ''),
+      h('button', {class: 'btn o sq', 'aria-label': 'Shiriki', onclick: () => navigator.share ? navigator.share({title: s.title, url: location.href}).catch(() => {}) : prompt('Nakili link', location.href)}, ico('share'))),
+    h('div', {class: 'lbl'}, s.kind === 'sauti' ? 'Sehemu' : 'Sura'),
+    h('div', {}, s.chapters.map((c, i) => h('a', {class: 'ch', href: '#/r/' + id + '/' + i}, h('span', {}, (s.kind === 'sauti' ? 'Sehemu ' : 'Sura ') + (i + 1) + (c.title ? ': ' + c.title : '')), lockedFor(c) ? ico('lock') : ''))));
+  shell('/browse', wrap);
+}
+
+/* ---------- Kusoma ---------- */
+async function reader(id, n) {
+  const m = stories.find(s => s.id === id); if (m && !age18(m)) return;
+  let c, s;
+  try { c = await api('stories/' + id + '/chapter/' + n); s = await api('stories/' + id); }
+  catch (e) {
+    const box = h('main', {class: 'wrap empty'}, h('div', {class: 'ic'}, ico('lock')));
+    if (e.status === 401) box.append(h('h2', {}, 'Ingia ili kusoma'), h('p', {class: 'mut'}, 'Fungua akaunti bure kisha endelea kusoma.'), h('div', {class: 'btns'}, h('a', {class: 'btn', href: '#/me?next=' + encodeURIComponent(location.hash)}, 'Ingia'), h('a', {class: 'btn o', href: '#/me?reg&next=' + encodeURIComponent(location.hash)}, 'Jisajili')));
+    else if (e.status === 402) {
+      const wa = (site.whatsapp || '').replace(/\D/g, '');
+      box.append(h('h2', {}, 'Sura hii ni ya VIP'), h('p', {class: 'mut', style: 'max-width:420px'}, site.vip_text));
+      const b = h('div', {class: 'btns', style: 'justify-content:center'});
+      if (e.data.free_available) b.append(h('button', {class: 'btn', onclick: async ev => { ev.target.disabled = true; try { await api('stories/' + id + '/free', 'POST', {}); await boot(true); } catch (x) { alert(x.message); ev.target.disabled = false; } }}, '🎁 Fungua hadithi nzima bure (mara 1)'));
+      if (site.pay_on && (site.vip_plans || []).length) b.append(h('button', {class: 'btn', onclick: vipPay}, '★ Lipia VIP'));
+      if (wa) b.append(h('a', {class: 'btn g', href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener'}, ico('wa'), 'Pata VIP kwa WhatsApp'));
+      b.append(h('a', {class: 'btn o', href: '#/s/' + id}, 'Rudi'));
+      box.append(b);
+    } else box.append(h('h2', {}, 'Imeshindikana kupakia'), h('p', {class: 'mut'}, e.message));
+    return shell('/browse', box, {noFooter: true, noBanner: true});
+  }
+  const total = c.total, part = s.kind === 'sauti' ? 'Sehemu' : 'Sura';
+  if (n === 0 && me && !sessionStorage.getItem('v' + id)) { sessionStorage.setItem('v' + id, 1); api('stories/' + id + '/view', 'POST', {}).catch(() => {}); }
+  if (me) { const r = lib.reading.find(x => x.id === id); if (r) r.chapter = n; else lib.reading.unshift({id, chapter: n}); }
+  let size = +(localStorage.getItem('fs') || 19);
+  const text = h('div', {class: 'text', style: 'font-size:' + size + 'px'}, c.text);
+  const pics = () => (c.images || []).map(src => h('img', {class: 'pic', src, alt: ''}));
+  const sel = total > 1 ? h('select', {class: 'f', onchange: e => { location.hash = '#/r/' + id + '/' + e.target.value; }}, s.chapters.map((x, i) => h('option', {value: i, ...(i === n ? {selected: ''} : {})}, part + ' ya ' + (i + 1) + (x.title ? ': ' + x.title : '')))) : '';
+  const go = i => { location.hash = '#/r/' + id + '/' + i; };
+  const like = h('button', {class: 'btn o s', onclick: async () => { like.disabled = true; try { await api('stories/' + id + '/like', 'POST', {}); } catch (e) {} }}, '♥ Penda');
+  const wrap = h('main', {class: 'wrap'}, h('div', {class: 'read ' + (s.layout === 'kitabu' ? 'kitabu' : '')},
+    h('a', {href: '#/s/' + id, class: 'mut', style: 'display:inline-block;margin:18px 0 6px'}, ico('back'), ' ', s.title), h('div', {class: 'mut'}, part + ' ya ' + (n + 1) + ' kati ya ' + total), sel,
+    c.title ? h('h2', {}, c.title) : '', s.layout === 'picha' ? pics() : '',
+    c.audio ? h('audio', {controls: '', src: '/audio/' + c.audio, onended: () => { if (n < total - 1) go(n + 1); }}) : '', text, s.layout !== 'picha' ? pics() : '',
+    h('div', {class: 'btns'}, n > 0 ? h('button', {class: 'btn o', onclick: () => go(n - 1)}, '◀ ' + part + ' iliyopita') : '', n < total - 1 ? h('button', {class: 'btn', onclick: () => go(n + 1)}, part + ' inayofuata ▶') : h('p', {class: 'mut'}, '✨ Mwisho wa hadithi.')),
+    h('div', {class: 'btns'}, h('button', {class: 'btn o s', onclick: () => { size = Math.max(14, size - 2); text.style.fontSize = size + 'px'; localStorage.setItem('fs', size); }}, 'A−'),
+      h('button', {class: 'btn o s', onclick: () => { size = Math.min(30, size + 2); text.style.fontSize = size + 'px'; localStorage.setItem('fs', size); }}, 'A+'), like,
+      h('button', {class: 'btn o s', onclick: () => toggleSave(id)}, ico('bookmark'), lib.saved.includes(id) ? ' Imehifadhiwa' : ' Hifadhi'))));
+  shell('/browse', wrap, {noFooter: true, noBanner: true});
+}
+
+/* ---------- Maktaba ---------- */
+let libTab = 'read';
+function library() {
+  if (!me) return shell('/library', h('main', {class: 'wrap empty'}, h('div', {class: 'ic'}, ico('book')), h('h2', {style: 'font-size:2.2rem'}, 'Karibu Maktaba'),
+    h('p', {class: 'mut', style: 'max-width:420px;font-size:1.15rem'}, 'Ingia ili uone hadithi unazosoma, zilizohifadhiwa, na hali yako ya VIP.'), h('a', {class: 'btn', href: '#/me?next=%23%2Flibrary'}, 'Ingia Sasa')), {noFooter: true});
+  const out = h('div', {}), wrap = h('main', {class: 'wrap'}, h('h1', {style: 'margin:26px 0 0;font-size:2.4rem'}, 'Maktaba yangu'), out);
+  const draw = () => {
+    wrap.querySelector('.seg') && wrap.querySelector('.seg').remove();
+    wrap.insertBefore(h('div', {class: 'seg'}, [['read', 'Zinazosomwa'], ['saved', 'Zilizohifadhiwa'], ['vip', 'VIP']].map(([k, t]) => h('button', {class: 'chip' + (libTab === k ? ' on' : ''), onclick: () => { libTab = k; draw(); }}, t))), out);
+    out.textContent = '';
+    if (libTab === 'read') {
+      const rows = lib.reading.map(r => [stories.find(s => s.id === r.id), r]).filter(x => x[0]);
+      out.append(rows.length ? rows.map(([s, r]) => h('a', {class: 'row', href: '#/r/' + s.id + '/' + r.chapter}, cover(s), h('div', {style: 'flex:1'}, h('h3', {style: 'font-size:1.25rem'}, s.title), h('div', {class: 'mut'}, 'Sura ' + (r.chapter + 1) + ' ya ' + (s.nchap || 1))), h('span', {class: 'btn s'}, 'Endelea'))) : h('p', {class: 'mut cen'}, 'Bado hujaanza kusoma hadithi yoyote.'));
+    } else if (libTab === 'saved') {
+      const l = lib.saved.map(id => stories.find(s => s.id === id)).filter(Boolean);
+      out.append(l.length ? h('div', {class: 'grid'}, l.map(gridCard)) : h('p', {class: 'mut cen'}, 'Hujahifadhi hadithi bado.'));
+    } else out.append(vipBox());
+  };
+  draw(); shell('/library', wrap);
+}
+/* ---------- Malipo ya VIP (USSD push, muundo ule ule wa store) ---------- */
+function vipPay() {
+  if (!me) { location.hash = '#/me?next=' + encodeURIComponent(location.hash); return; }
+  const plans = site.vip_plans || []; if (!plans.length) return;
+  let pick = plans[0], timer = 0, tries = 0;
+  const ov = h('div', {style: 'position:fixed;inset:0;background:#000c;z-index:99;display:flex;align-items:center;justify-content:center;padding:16px'});
+  const box = h('div', {class: 'box', style: 'max-width:440px;width:100%;margin:0;max-height:92vh;overflow:auto'}); ov.append(box); document.body.append(ov);
+  const close = () => { clearInterval(timer); ov.remove(); };
+  const closeBtn = () => h('button', {class: 'btn o', style: 'width:100%;justify-content:center;margin-top:10px', onclick: close}, 'Funga');
+  const form = (err) => {
+    clearInterval(timer);
+    const phone = h('input', {class: 'f', type: 'tel', inputmode: 'numeric', placeholder: '0712345678', autocomplete: 'tel-national'});
+    const chips = h('div', {class: 'chips', style: 'margin:12px 0'});
+    const drawChips = () => { chips.replaceChildren(...plans.map(p => h('button', {class: 'chip' + (p === pick ? ' on' : ''), onclick: () => { pick = p; drawChips(); go.firstChild.nodeValue = 'Lipa ' + Number(p.price).toLocaleString() + '/='; }}, p.name + ' · ' + Number(p.price).toLocaleString() + '/='))); };
+    const go = h('button', {class: 'btn', style: 'width:100%;justify-content:center', onclick: async () => {
+      go.disabled = true;
+      try { const d = await api('vip/buy', 'POST', {plan: pick.id, phone: phone.value}); wait(d.token); }
+      catch (e) { go.disabled = false; msg.textContent = e.message; }
+    }}, 'Lipa ' + Number(pick.price).toLocaleString() + '/=');
+    const msg = h('p', {style: 'color:#ff8a7a;min-height:1.2em;margin:8px 0'}, err || '');
+    drawChips();
+    box.replaceChildren(h('h3', {style: 'font-size:1.6rem'}, '★ Lipia VIP'), h('p', {class: 'mut'}, 'Chagua kifurushi, weka namba ya simu ya M-Pesa / Halo Pesa / Tigo Pesa / Airtel Money. Utapokea ombi la malipo kwenye simu yako.'),
+      chips, phone, go, msg, closeBtn());
+  };
+  const wait = (token) => {
+    box.replaceChildren(h('h3', {}, '⏳ Inasubiri malipo...'), h('p', {class: 'mut'}, 'Angalia simu yako sasa na weka PIN kukamilisha malipo. Usifunge ukurasa huu.'), closeBtn());
+    tries = 0;
+    timer = setInterval(async () => {
+      if (++tries > 60) { clearInterval(timer); box.replaceChildren(h('h3', {}, 'Bado tunasubiri'), h('p', {class: 'mut'}, 'Ukishalipa, VIP itawaka yenyewe ndani ya dakika chache. Fungua tena ukurasa huu kuangalia.'), closeBtn()); return; }
+      try {
+        const d = await api('vip/status/' + token);
+        if (d.status === 'paid') { clearInterval(timer); me = d.me; await boot(true); box.replaceChildren(h('h3', {}, '✅ Malipo yamefanikiwa'), h('p', {class: 'mut'}, 'Sasa wewe ni VIP. Furahia kusoma!'), h('button', {class: 'btn', style: 'width:100%;justify-content:center', onclick: close}, 'Endelea')); }
+        else if (d.status === 'failed') form('Malipo yameshindikana. Hakuna pesa iliyokatwa. Jaribu tena.');
+      } catch (e) {}
+    }, 3000);
+  };
+  form();
+}
+function vipBox() {
+  const wa = (site.whatsapp || '').replace(/\D/g, ''), d = me.vip_until ? new Date(me.vip_until * 1000).toLocaleDateString('sw') : '';
+  const free = stories.find(s => s.id === me.free_story);
+  return h('div', {class: 'box'}, h('h3', {style: 'font-size:1.6rem'}, me.vip ? '★ Wewe ni VIP' : 'Huna VIP'), h('p', {class: 'mut'}, me.vip ? 'Inaisha: ' + d : site.vip_text),
+    site.free_credit ? h('p', {}, '🎁 Hadithi 1 nzima bure: ', me.free_available ? 'bado hujaitumia — fungua hadithi ya VIP uitumie.' : free ? 'ulitumia kwa "' + free.title + '".' : 'imetumika.') : '',
+    site.pay_on && (site.vip_plans || []).length ? h('button', {class: 'btn', style: 'margin-right:8px', onclick: vipPay}, me.vip ? '★ Ongeza muda wa VIP' : '★ Lipia VIP') : '',
+    wa && !me.vip ? h('a', {class: 'btn g', href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener'}, ico('wa'), 'Pata VIP') : '');
+}
+
+/* ---------- Akaunti / kuingia ---------- */
+function authForm(mode, next, after) {
+  const reg = mode === 'reg', box = h('div', {class: 'box', style: 'max-width:440px;margin:26px auto'});
+  const u = h('input', {class: 'f', placeholder: 'Username', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', maxlength: 32});
+  const p = h('input', {class: 'f', type: 'password', placeholder: reg ? 'Password (angalau herufi 6)' : 'Password', autocomplete: reg ? 'new-password' : 'current-password', maxlength: 200});
+  const err = h('p', {class: 'err'});
+  const go = h('button', {class: 'btn', style: 'width:100%;justify-content:center', onclick: async () => {
+    err.textContent = ''; go.disabled = true;
+    try { await api(reg ? 'register' : 'user/login', 'POST', {username: u.value, password: p.value}); await boot(true); location.hash = next || '#/'; }
+    catch (e) { err.textContent = e.message; go.disabled = false; }
+  }}, reg ? 'Fungua akaunti' : 'Ingia');
+  u.onkeydown = p.onkeydown = e => { if (e.key === 'Enter') go.click(); };
+  box.append(h('h2', {style: 'font-size:2rem'}, reg ? 'Fungua akaunti' : 'Karibu tena'), h('p', {class: 'mut'}, reg && site.free_credit ? 'Jisajili upate hadithi moja nzima bure.' : 'Ingia ili kusoma na kusikiliza hadithi.'),
+    h('div', {class: 'seg'}, h('button', {class: 'chip' + (reg ? '' : ' on'), onclick: () => after('login')}, 'Ingia'), h('button', {class: 'chip' + (reg ? ' on' : ''), onclick: () => after('reg')}, 'Jisajili')), u, p, err, go);
+  return box;
+}
+function account(q) {
+  const p = new URLSearchParams(q || ''), next = p.get('next');
+  if (!me) { const draw = m => { const f = authForm(m, next, draw); shell('/me', h('main', {class: 'wrap'}, f), {noBanner: true, noFooter: true}); }; return draw(p.has('reg') ? 'reg' : 'login'); }
+  shell('/me', h('main', {class: 'wrap'}, h('h1', {style: 'margin:26px 0 12px;font-size:2.4rem'}, '👤 ' + me.username), vipBox(),
+    h('button', {class: 'btn o', onclick: async () => { try { await api('user/logout', 'POST', {}); } catch (e) {} me = null; lib = {saved: [], reading: []}; await boot(true); location.hash = '#/'; }}, 'Toka')));
+}
+function gate() {
+  const draw = m => { app.textContent = ''; app.append(h('main', {class: 'wrap'}, h('h1', {class: 'cen', style: 'margin:40px 0 0;font-size:2.4rem'}, site.name.toUpperCase()), authForm(m, '#/', draw))); };
+  draw('login');
+}
+function page(k) {
+  const t = {kuhusu: 'Kuhusu', masharti: 'Masharti', faragha: 'Faragha'}[k] || 'Ukurasa';
+  shell('/', h('main', {class: 'wrap read'}, h('h1', {style: 'margin:26px 0 14px;font-size:2.4rem'}, t), h('div', {class: 'text', style: 'white-space:pre-wrap'}, (site.pages || {})[k] || 'Maudhui yataongezwa hivi karibuni.')));
+}
+
+/* ---------- njia (routes) ---------- */
+function route() {
+  document.querySelectorAll('.pop').forEach(p => p.remove()); bts.splice(0).forEach(clearInterval);
+  const [path, q] = (location.hash.slice(1) || '/').split('?'); let m;
+  if (!me && !site.guest_browse) return gate();
+  if (m = path.match(/^\/s\/(\d+)$/)) return detail(+m[1]);
+  if (m = path.match(/^\/r\/(\d+)\/(\d+)$/)) return reader(+m[1], +m[2]);
+  if (m = path.match(/^\/p\/(\w+)$/)) return page(m[1]);
+  if (path === '/browse') return browse(q);
+  if (path === '/library') return library();
+  if (path === '/me') return account(q);
+  home();
+}
+async function boot(again) {
+  try { site = await api('site'); } catch (e) {}
+  document.title = site.name + ' — Soma Hadithi Bora za Kiswahili';
+  try { me = await api('me'); } catch (e) { me = null; }
+  stories = []; if (me || site.guest_browse) try { stories = await api('stories'); } catch (e) {}
+  lib = {saved: [], reading: []}; if (me) try { lib = await api('library'); } catch (e) {}
+  route();
+  if (!again) setTimeout(popup, 900);
+}
+onhashchange = route;
+boot();
+</script>
+</body>
+</html>
